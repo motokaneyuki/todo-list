@@ -1,7 +1,7 @@
 export class Project {
-    constructor (projectTitle, toDoItems) {
+    constructor (projectTitle) {
         this.projectTitle = projectTitle;
-        this.toDoItems = [toDoItems];
+        this.toDoItems = [];
     }
 
     add (newToDo) {
@@ -28,15 +28,18 @@ export class ToDo {
 }
 
 // for testing purposes:
-const testing = new ToDo('lunch', 'eat with colleagues', 'january 1', 'high', false);
-const testingTwo = new ToDo('class', 'attend class', 'january 2', 'low', false);
-const defaultProject = new Project('default', testing);
-defaultProject.add(testingTwo);
+// const testing = new ToDo('lunch', 'eat with colleagues', 'january 1', 'high', false);
+// const testingTwo = new ToDo('class', 'attend class', 'january 2', 'low', false);
+// const defaultProject = new Project('default');
+// defaultProject.add(testing);
+// defaultProject.add(testingTwo);
 
-const projectTest = new Project('test');
-projectTest.add(testing);
-projects.push(projectTest);
-projects.push(projectTest);
+// const testingThree = new ToDo('lunch', 'eat with colleagues', 'january 1', 'high', false);
+// const projectTest = new Project('test');
+// projectTest.add(testingThree);
+// projectTest.add(testing);
 
 
-export let projects = [defaultProject];
+// export let projects = [defaultProject];
+
+// projects.push(projectTest);
