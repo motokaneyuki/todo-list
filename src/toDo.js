@@ -1,3 +1,5 @@
+export let projects = [];
+
 export class Project {
     constructor (projectTitle) {
         this.projectTitle = projectTitle;
@@ -27,19 +29,23 @@ export class ToDo {
     }
 }
 
+function createProject (projectTitle) {
+    projects.push(new Project(projectTitle));
+}
+
+function createTask (title, description, dueDate, priority, checklist, projectTitle) {
+    const newTask = new ToDo(title, description, dueDate, priority, checklist);
+    for (let i = 0; i < projects.length; i++) {
+        if (projects[i].projectTitle === projectTitle){
+            return projects[i].add(newTask);
+        }
+    }
+}
+
 // for testing purposes:
-// const testing = new ToDo('lunch', 'eat with colleagues', 'january 1', 'high', false);
-// const testingTwo = new ToDo('class', 'attend class', 'january 2', 'low', false);
-// const defaultProject = new Project('default');
-// defaultProject.add(testing);
-// defaultProject.add(testingTwo);
 
-// const testingThree = new ToDo('lunch', 'eat with colleagues', 'january 1', 'high', false);
-// const projectTest = new Project('test');
-// projectTest.add(testingThree);
-// projectTest.add(testing);
+createProject('default');
+createProject('school');
 
-
-// export let projects = [defaultProject];
-
-// projects.push(projectTest);
+createTask('lunch', 'eat with colleagues', 'january 1', 'high', false, 'default');
+createTask('homework', 'need to finish soon', 'feb 3', 'high', true, 'default');
