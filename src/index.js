@@ -2,11 +2,12 @@ import "./styles.css";
 import { Project, ToDo, projects, createProject, createTask } from "./toDo.js";
 
 const listContainer = document.querySelector('.listContainer');
+const sidebar = document.querySelector('.sidebar');
+
 const listArea = document.createElement('div');
 listArea.classList.add('listArea');
 listContainer.appendChild(listArea);
 
-const sidebar = document.querySelector('.sidebar');
 const projectList = document.createElement('div');
 projectList.classList.add('projectList');
 sidebar.appendChild(projectList);
@@ -38,11 +39,11 @@ function displayToDoList (projectIndex) {
         toDo.classList.add('toDo');
 
         const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox'
+        checkbox.type = 'checkbox';
+
         toDo.appendChild(checkbox);
 
-        const descriptors = ['title', 'description', 'dueDate', 'priority'];
-        descriptors.forEach( descriptor => {
+        ['title', 'description', 'dueDate', 'priority'].forEach( descriptor => {
             
             const toDoDetail = document.createElement('div');
             toDoDetail.classList.add(descriptor);
