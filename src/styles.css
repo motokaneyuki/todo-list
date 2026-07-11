@@ -72,6 +72,10 @@
     outline: none;
 }
 
+.selected {
+    font-weight: bold;
+}
+
 /* main content */
 
 .listContainer {

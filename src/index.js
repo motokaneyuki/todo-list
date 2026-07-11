@@ -41,6 +41,10 @@ function displayProjects (projects) {
         projectTitle.classList.add('projectButton');
         projectTitle.textContent = '# ' + project.projectTitle;
         projectList.appendChild(projectTitle);
+
+        if (project === projects[currentProjectIndex]){
+            projectTitle.classList.add('selected');
+        }
     })
 }
 
