@@ -1,5 +1,5 @@
 import "./styles.css";
-import { Project, ToDo, projects } from "./toDo.js";
+import { Project, ToDo, projects, createProject, createTask } from "./toDo.js";
 
 const listContainer = document.querySelector('.listContainer');
 const listArea = document.createElement('div');
@@ -11,8 +11,17 @@ const projectList = document.createElement('div');
 projectList.classList.add('projectList');
 sidebar.appendChild(projectList);
 
-// Display projects
-function displayProjects () {
+// render functions :
+
+function displayScreen(projectIndex) {
+    displayProjects(projects);
+    displayToDoList(projectIndex);
+    displayNewProjectButton();
+}
+
+function displayProjects (projects) {
+    clear(projectList);
+
     projects.forEach( project => {
         const projectTitle = document.createElement('button');
         projectTitle.classList.add('projectButton');
@@ -21,8 +30,9 @@ function displayProjects () {
     })
 }
 
-// Display to dos
 function displayToDoList (projectIndex) {
+    clear(listArea);
+
     projects[projectIndex].toDoItems.forEach( item => {
         const toDo = document.createElement('div');
         toDo.classList.add('toDo');
@@ -44,5 +54,43 @@ function displayToDoList (projectIndex) {
     });
 }
 
-displayProjects();
-displayToDoList(0);
+function displayNewProjectButton () {
+    const newProject = document.createElement('button');
+    newProject.classList.add('newProjectButton');
+    newProject.textContent = '+ create new project';
+    sidebar.appendChild(newProject);
+
+    newProject.addEventListener('click', (e) => {
+        replaceProjectButtonToInput(e.target);
+    })
+}
+
+// interactions
+
+function replaceProjectButtonToInput(button) {
+    const input = document.createElement('input');
+    input.classList.add('projectInput');
+    input.type = 'text';
+    input.placeholder = 'type project name here...';
+    button.replaceWith(input);
+    input.focus();
+
+    input.addEventListener('change', (e) => {
+        const inputValue = e.target.value;
+        input.replaceWith(button);
+        createProject(inputValue);
+        switchProject(projects.length -1);
+    })
+}
+
+function switchProject(index) {
+    displayProjects(projects);
+    displayToDoList(index);
+}
+
+function clear(element) {
+    element.replaceChildren();
+}
+
+// Initialization 
+displayScreen(0);

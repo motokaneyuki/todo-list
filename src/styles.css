@@ -23,6 +23,9 @@
 .sidebar {
     background-color: var(--sidebar);
     padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .projectList {
@@ -41,6 +44,32 @@
 
 .projectButton:hover {
     font-size: x-large;
+}
+
+.newProjectButton {
+    font-size: 15px;
+    color: var(--font-dark);
+    background-color: transparent;
+    border: none;
+    text-align: start;
+}
+
+.newProjectButton:hover {
+    font-size: medium;
+}
+
+.projectInput {
+    border: none;
+    border-bottom: 1px solid var(--font-dark);
+    background-color: transparent;
+    height: 30px;
+    text-align: center;
+    color: var(--font-dark);
+}
+
+.projectInput:focus {
+    border-color: var(--main);
+    outline: none;
 }
 
 /* main content */
