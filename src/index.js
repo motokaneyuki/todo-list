@@ -1,5 +1,5 @@
 import "./styles.css";
-import { Project, ToDo, projects, createProject, createTask } from "./toDo.js";
+import { projects, createProject, createTask, toggleCheckmark } from "./toDo.js";
 
 const listContainer = document.querySelector('.listContainer');
 const sidebar = document.querySelector('.sidebar');
@@ -50,14 +50,16 @@ function displayProjects (projects) {
 
 function displayToDoList (currentProjectIndex) {
     clear(listArea);
-
-    projects[currentProjectIndex].toDoItems.forEach( item => {
+    const currentProject = projects[currentProjectIndex];
+    
+    currentProject.toDoItems.forEach( item => {
         const toDo = document.createElement('div');
         toDo.classList.add('toDo');
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-
+        checkbox.checked = item.checklist;
+        checkbox.id = item.id;
         toDo.appendChild(checkbox);
 
         ['title', 'description', 'dueDate', 'priority'].forEach( descriptor => {
@@ -69,6 +71,12 @@ function displayToDoList (currentProjectIndex) {
         })
 
         listArea.appendChild(toDo);
+
+        checkbox.addEventListener('change', (e) => {
+            const targetID = e.target.id;
+            const toDoItem = projects[currentProjectIndex].toDoItems.find((item) => item.id === targetID);
+            toDoItem.toggleCheckmark();
+        })
     });
 
     listArea.appendChild(addToDo);

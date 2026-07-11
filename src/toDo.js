@@ -16,12 +16,22 @@ export class ToDo {
         description, 
         dueDate, 
         priority, 
-        checklist) {
+        checklist,
+        id) {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
         this.checklist = checklist;
+        this.id = id;
+    }
+
+    toggleCheckmark () {
+        if (this.checklist === true) {
+            this.checklist = false;
+        } else {
+            this.checklist = true;
+        }
     }
 }
 
@@ -30,7 +40,8 @@ export function createProject (projectTitle) {
 }
 
 export function createTask (title, description, dueDate, priority, checklist, projectIndex) {
-    const newTask = new ToDo(title, description, dueDate, priority, checklist);
+    const id = crypto.randomUUID();
+    const newTask = new ToDo(title, description, dueDate, priority, checklist, id);
     return projects[projectIndex].add(newTask);
 }
 
@@ -40,4 +51,3 @@ createProject('default');
 createProject('school');
 
 createTask('lunch', 'eat with colleagues', 'january 1', 'high', false, 0);
-// createTask('homework', 'need to finish soon', 'feb 3', 'high', true, 'school');
