@@ -62,8 +62,20 @@ function displayToDoList (currentProjectIndex) {
         checkbox.id = item.id;
         toDo.appendChild(checkbox);
 
-        ['title', 'description', 'dueDate', 'priority'].forEach( descriptor => {
-            
+        ['title', 'description', 'dueDate', 'priority', 'edit', 'delete'].forEach( descriptor => {
+            if (descriptor === 'edit') {
+                const editButton = document.createElement('button');
+                editButton.classList.add('editButton');
+                editButton.textContent = 'EDIT';
+                toDo.appendChild(editButton);
+            }
+            if (descriptor === 'delete') {
+                const deleteButton = document.createElement('button');
+                deleteButton.classList.add('deleteButton');
+                deleteButton.textContent = 'DELETE';
+                toDo.appendChild(deleteButton);
+            }
+
             const toDoDetail = document.createElement('div');
             toDoDetail.classList.add(descriptor);
             toDoDetail.textContent = item[descriptor];
