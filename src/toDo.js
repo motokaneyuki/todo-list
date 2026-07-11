@@ -33,6 +33,13 @@ export class ToDo {
             this.checklist = true;
         }
     }
+
+    updateValue (title, description, dueDate, priority) {
+        this.title = title;
+        this.description = description;
+        this.dueDate = dueDate;
+        this.priority = priority;
+    }
 }
 
 export function createProject (projectTitle) {
@@ -50,4 +57,6 @@ export function createTask (title, description, dueDate, priority, checklist, pr
 createProject('default');
 createProject('school');
 
-createTask('lunch', 'eat with colleagues', 'january 1', 'high', false, 0);
+createTask('lunch', 'eat with friends', '2026-07-9', 'medium', true, 0);
+createTask('dance lesson', 'hiphop', '2026-07-4', 'low', false, 0);
+createTask('homework', 'gotta finish soon!!', '2026-07-1', 'high', false, 1);

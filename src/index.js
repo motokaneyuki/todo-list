@@ -52,7 +52,7 @@ function displayToDoList (currentProjectIndex) {
     clear(listArea);
     const currentProject = projects[currentProjectIndex];
     
-    currentProject.toDoItems.forEach( item => {
+    currentProject.toDoItems.forEach( (item, index) => {
         const toDo = document.createElement('div');
         toDo.classList.add('toDo');
 
@@ -64,16 +64,10 @@ function displayToDoList (currentProjectIndex) {
 
         ['title', 'description', 'dueDate', 'priority', 'edit', 'delete'].forEach( descriptor => {
             if (descriptor === 'edit') {
-                const editButton = document.createElement('button');
-                editButton.classList.add('editButton');
-                editButton.textContent = 'EDIT';
-                toDo.appendChild(editButton);
+                addEditButton(toDo, item.id, index);
             }
             if (descriptor === 'delete') {
-                const deleteButton = document.createElement('button');
-                deleteButton.classList.add('deleteButton');
-                deleteButton.textContent = 'DELETE';
-                toDo.appendChild(deleteButton);
+                addDeleteButton(toDo, item.id);
             }
 
             const toDoDetail = document.createElement('div');
@@ -89,6 +83,23 @@ function displayToDoList (currentProjectIndex) {
             const toDoItem = projects[currentProjectIndex].toDoItems.find((item) => item.id === targetID);
             toDoItem.toggleCheckmark();
         })
+
+        listArea.addEventListener('click', (e) => {
+            if (e.target.matches('button.deleteButton')) {
+                const targetID = e.target.dataset.id;
+                const updatedToDos = projects[currentProjectIndex].toDoItems.filter((item) => item.id !== targetID);
+                projects[currentProjectIndex].toDoItems = updatedToDos;
+                displayScreen(currentProjectIndex);
+            }
+            if (e.target.matches('button.editButton')) {
+                const targetID = e.target.dataset.id;
+                const editedTodo = projects[currentProjectIndex].toDoItems.find((item) => item.id === targetID);
+                taskDialog.dataset.status = 'editing';
+                taskDialog.dataset.id = targetID;
+                taskDialog.showModal();
+                fillFormWithEditedData(editedTodo);
+            }
+        })
     });
 
     listArea.appendChild(addToDo);
@@ -101,8 +112,18 @@ function getFormData(){
     const description = document.querySelector('#description').value;
     const dueDate = document.querySelector('#dueDate').value;
     const priority = document.querySelector('#priority').value;
-    createTask(title, description, dueDate, priority, false, currentProjectIndex);
-    taskDialog.close();
+    return {title, description, dueDate, priority}
+}
+
+function fillFormWithEditedData(editedTodo){
+    const title = document.querySelector('#title');
+    const description = document.querySelector('#description');
+    const dueDate = document.querySelector('#dueDate');
+    const priority = document.querySelector('#priority');
+    title.value = editedTodo.title;
+    description.value = editedTodo.description;
+    dueDate.value = editedTodo.dueDate;
+    priority.value = editedTodo.priority;
 }
 
 function replaceProjectButtonToInput(button) {
@@ -126,6 +147,23 @@ function clear(element) {
     element.replaceChildren();
 }
 
+function addEditButton(appendLocation, id, index) {
+    const editButton = document.createElement('button');
+    editButton.classList.add('editButton');
+    editButton.dataset.id = id;
+    editButton.dataset.index = index;
+    editButton.textContent = 'EDIT';
+    appendLocation.appendChild(editButton);
+}
+
+function addDeleteButton(appendLocation, id) {
+    const deleteButton = document.createElement('button');
+    deleteButton.classList.add('deleteButton');
+    deleteButton.dataset.id = id;
+    deleteButton.textContent = 'DELETE';
+    appendLocation.appendChild(deleteButton);
+}
+
 projectList.addEventListener('click', (e) => {
     e.preventDefault();
     const target = e.target;
@@ -146,8 +184,20 @@ addToDo.addEventListener('click', (e) => {
 
 submitButton.addEventListener('click', (e) => {
     e.preventDefault();
-    getFormData();
-    displayScreen(currentProjectIndex);
+    if (taskDialog.dataset.status !== 'editing'){
+        const data = getFormData();
+        createTask(data.title, data.description, data.dueDate, data.priority, false, currentProjectIndex);
+        taskDialog.close();
+        displayScreen(currentProjectIndex);
+    } else {
+        taskDialog.dataset.status = '';
+        const data = getFormData();
+        const id = taskDialog.dataset.id;
+        const toDo = projects[currentProjectIndex].toDoItems.find((item) => item.id === id);
+        toDo.updateValue(data.title, data.description, data.dueDate, data.priority);
+        taskDialog.close();
+        displayScreen(currentProjectIndex);
+    }
 })
 
 // Initialization 
