@@ -23,23 +23,15 @@ export class ToDo {
         this.priority = priority;
         this.checklist = checklist;
     }
-
-    edit (toDo, key, newInfo) {
-        toDo[key] = newInfo;
-    }
 }
 
-function createProject (projectTitle) {
+export function createProject (projectTitle) {
     projects.push(new Project(projectTitle));
 }
 
-function createTask (title, description, dueDate, priority, checklist, projectTitle) {
+export function createTask (title, description, dueDate, priority, checklist, projectIndex) {
     const newTask = new ToDo(title, description, dueDate, priority, checklist);
-    for (let i = 0; i < projects.length; i++) {
-        if (projects[i].projectTitle === projectTitle){
-            return projects[i].add(newTask);
-        }
-    }
+    return projects[projectIndex].add(newTask);
 }
 
 // for testing purposes:
@@ -47,5 +39,5 @@ function createTask (title, description, dueDate, priority, checklist, projectTi
 createProject('default');
 createProject('school');
 
-createTask('lunch', 'eat with colleagues', 'january 1', 'high', false, 'default');
-createTask('homework', 'need to finish soon', 'feb 3', 'high', true, 'default');
+createTask('lunch', 'eat with colleagues', 'january 1', 'high', false, 0);
+// createTask('homework', 'need to finish soon', 'feb 3', 'high', true, 'school');

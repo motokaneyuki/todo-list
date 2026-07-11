@@ -10,5 +10,38 @@
         <div class="sidebar"></div>
         <div class="listContainer"></div>
     </div>
+    <dialog id="taskDialog">
+        <form name="taskForm" class="taskForm">
+            <div class="topForm">
+                <div class="formTitle">Add New Task</div>
+                <button type="button" command="close" commandfor="taskDialog" class="closeButton">x</button>
+            </div>
+            <ul>
+                <li>
+                    <label for="title">Title</label>
+                    <input id="title" type="text" name="title">
+                </li>
+                <li>
+                    <label for="description">Description</label>
+                    <input id="description" type="text" name="description">
+                </li>
+                <li>
+                    <label for="dueDate">Due Date</label>
+                    <input id="dueDate" type="date" name="pages">
+                </li>
+                <li>
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority">
+                        <option value="low">low</option>
+                        <option value="medium">medium</option>
+                        <option value="high">high</option>
+                    </select>
+                </li>
+            </ul>
+            <div class="submit">
+                <button type="submit" class="submitButton">Submit</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>

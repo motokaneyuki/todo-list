@@ -3,21 +3,34 @@ import { Project, ToDo, projects, createProject, createTask } from "./toDo.js";
 
 const listContainer = document.querySelector('.listContainer');
 const sidebar = document.querySelector('.sidebar');
+const form = document.querySelector('form');
+const taskDialog = document.querySelector('#taskDialog');
+const newProject = document.createElement('button');
+const addToDo = document.createElement('button');
+const submitButton = document.querySelector('.submitButton');
 
 const listArea = document.createElement('div');
-listArea.classList.add('listArea');
-listContainer.appendChild(listArea);
-
 const projectList = document.createElement('div');
+
+listArea.classList.add('listArea');
+newProject.classList.add('newProjectButton');
+addToDo.classList.add('addToDo');
 projectList.classList.add('projectList');
+
+newProject.textContent = '+ create new project';
+addToDo.textContent = '+ add task';
+
+listContainer.appendChild(listArea);
 sidebar.appendChild(projectList);
+sidebar.appendChild(newProject);
+
+let currentProjectIndex = 0;
 
 // render functions :
 
-function displayScreen(projectIndex) {
+function displayScreen(currentProjectIndex) {
     displayProjects(projects);
-    displayToDoList(projectIndex);
-    displayNewProjectButton();
+    displayToDoList(currentProjectIndex);
 }
 
 function displayProjects (projects) {
@@ -31,10 +44,10 @@ function displayProjects (projects) {
     })
 }
 
-function displayToDoList (projectIndex) {
+function displayToDoList (currentProjectIndex) {
     clear(listArea);
 
-    projects[projectIndex].toDoItems.forEach( item => {
+    projects[currentProjectIndex].toDoItems.forEach( item => {
         const toDo = document.createElement('div');
         toDo.classList.add('toDo');
 
@@ -53,20 +66,20 @@ function displayToDoList (projectIndex) {
 
         listArea.appendChild(toDo);
     });
-}
 
-function displayNewProjectButton () {
-    const newProject = document.createElement('button');
-    newProject.classList.add('newProjectButton');
-    newProject.textContent = '+ create new project';
-    sidebar.appendChild(newProject);
-
-    newProject.addEventListener('click', (e) => {
-        replaceProjectButtonToInput(e.target);
-    })
+    listArea.appendChild(addToDo);
 }
 
 // interactions
+
+function getFormData(){
+    const title = document.querySelector('#title').value;
+    const description = document.querySelector('#description').value;
+    const dueDate = document.querySelector('#dueDate').value;
+    const priority = document.querySelector('#priority').value;
+    createTask(title, description, dueDate, priority, false, currentProjectIndex);
+    taskDialog.close();
+}
 
 function replaceProjectButtonToInput(button) {
     const input = document.createElement('input');
@@ -80,13 +93,9 @@ function replaceProjectButtonToInput(button) {
         const inputValue = e.target.value;
         input.replaceWith(button);
         createProject(inputValue);
-        switchProject(projects.length -1);
+        currentProjectIndex = projects.length - 1;
+        displayScreen(currentProjectIndex);
     })
-}
-
-function switchProject(index) {
-    displayProjects(projects);
-    displayToDoList(index);
 }
 
 function clear(element) {
@@ -97,8 +106,25 @@ projectList.addEventListener('click', (e) => {
     e.preventDefault();
     const target = e.target;
     const index = Array.from(target.parentElement.children).indexOf(target);
-    displayToDoList(index);
+    currentProjectIndex = index;
+    displayScreen(currentProjectIndex);
+})
+
+newProject.addEventListener('click', (e) => {
+    replaceProjectButtonToInput(e.target);
+})
+
+addToDo.addEventListener('click', (e) => {
+    e.preventDefault();
+    form.reset();
+    taskDialog.showModal();
+})
+
+submitButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    getFormData();
+    displayScreen(currentProjectIndex);
 })
 
 // Initialization 
-displayScreen(0);
+displayScreen(currentProjectIndex);
