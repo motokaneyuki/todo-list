@@ -92,5 +92,12 @@ function clear(element) {
     element.replaceChildren();
 }
 
+projectList.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = e.target;
+    const index = Array.from(target.parentElement.children).indexOf(target);
+    displayToDoList(index);
+})
+
 // Initialization 
 displayScreen(0);
