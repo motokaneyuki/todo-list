@@ -6,6 +6,7 @@ export default function () {
     const sidebar = document.querySelector('.sidebar');
     const form = document.querySelector('form');
     const taskDialog = document.querySelector('#taskDialog');
+    const inputTitle = document.querySelector('#title');
     const newProject = document.createElement('button');
     const addToDo = document.createElement('button');
     const submitButton = document.querySelector('.submitButton');
@@ -189,12 +190,15 @@ export default function () {
         e.preventDefault();
         form.reset();
         taskDialog.showModal();
+        inputTitle.focus();
     })
 
     submitButton.addEventListener('click', (e) => {
         e.preventDefault();
         if (taskDialog.dataset.status !== 'editing'){
             const data = getFormData();
+            if (data.title === '') return alert('Please enter a title');
+
             createTask(data.title, data.description, data.dueDate, data.priority, false, currentProjectIndex);
             localStorage.setItem('projects', JSON.stringify(projects));
             taskDialog.close();

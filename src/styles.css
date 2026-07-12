@@ -218,6 +218,23 @@ input[type="checkbox"] {
     justify-content: space-between;
 }
 
+input:focus {    
+    outline: none;
+    border-color: var(--main);
+}
+
+input:required:invalid:not(:focus) {
+    outline: 0.2px solid lightcoral;
+}
+
+input[type="date"] {
+    width: 120px;
+}
+
+select {
+    width: 120px;
+}
+
 .submit {
     align-self: flex-end;
 }
@@ -230,4 +247,8 @@ input[type="checkbox"] {
     border: none;
     border-bottom: 1px solid var(--font-dark);
     padding-top: 10px;
+}
+
+button, input, select {
+    cursor: pointer;
 }
