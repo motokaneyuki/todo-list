@@ -169,6 +169,9 @@ export default function () {
 
     input.addEventListener("change", (e) => {
       const inputValue = e.target.value;
+      if (inputValue.length > 20) {
+        return alert("Please limit to 20 characters");
+      }
       input.replaceWith(button);
       createProject(inputValue);
       localStorage.setItem("projects", JSON.stringify(projects));

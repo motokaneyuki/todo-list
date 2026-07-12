@@ -9,12 +9,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  /* outline: 1px solid red; */
 }
 
 .mainContainer {
   display: grid;
-  grid-template-columns: 1fr 4fr;
+  grid-template-columns: 310px 1fr;
   height: 100vh;
 }
 
