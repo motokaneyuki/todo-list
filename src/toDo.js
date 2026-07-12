@@ -6,7 +6,6 @@ export class Project {
 
   add(newToDo) {
     this.toDoItems.push(newToDo);
-    // localStorage.setItem('projects', JSON.stringify(projects));
   }
 }
 
@@ -26,7 +25,6 @@ export class ToDo {
     } else {
       this.checklist = true;
     }
-    // localStorage.setItem('projects', JSON.stringify(projects));
   }
 
   updateValue(title, description, dueDate, priority) {
@@ -34,7 +32,6 @@ export class ToDo {
     this.description = description;
     this.dueDate = dueDate;
     this.priority = priority;
-    // localStorage.setItem('projects', JSON.stringify(projects));
   }
 }
 
@@ -83,8 +80,11 @@ export function createTask(
 if (projects.length === 0) {
   createProject("default");
   createProject("school");
+  createProject("work");
 
   createTask("lunch", "eat with friends", "2026-07-9", "medium", true, 0);
   createTask("dance lesson", "hiphop", "2026-07-4", "low", false, 0);
+  createTask("buy groceries", "i need more potatoes", "2026-07-5", "low", false, 0);
   createTask("homework", "gotta finish soon!!", "2026-07-1", "high", false, 1);
+  createTask("submit project", "need to get groupmates feedback first", "2026-07-2", "medium", false, 1);
 }
